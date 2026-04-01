@@ -11,6 +11,7 @@ const DeviceSchema = new mongoose.Schema({
   heatindex:Number,
   pwmValue: { type: Number, default: 126 },
   autoMode: { type: Boolean, default: false },
+  relayState: { type: Boolean, default: false },
   user: [
     {
       type: mongoose.Schema.Types.ObjectId,

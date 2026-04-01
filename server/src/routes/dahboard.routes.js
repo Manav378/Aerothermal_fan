@@ -1,6 +1,6 @@
 
 import express from 'express';
-import { sensorController, pwmSliderController, autoModeController, pwmStatusController} from '../controller/dashboard.controller.js';
+import { sensorController, pwmSliderController, autoModeController, pwmStatusController, relayController} from '../controller/dashboard.controller.js';
 import userAuth from '../middelware/userAuth.js';
 import { getTemperaturePrediction } from '../utils/getPredictedTemp.js';
 
@@ -16,6 +16,9 @@ router.get("/pwm-status/:devicekey", pwmStatusController);
 
 //predictedtemp
 router.get("/predict/:devicekey" , getTemperaturePrediction)
+
+// relay 
+router.post("/relay/:devicekey", userAuth, relayController);
 
 
 

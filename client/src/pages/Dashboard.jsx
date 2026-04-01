@@ -11,6 +11,7 @@ import CurrentPWMCard from "../components/Currentpwm.jsx";
 import Humidity from "../components/Humidity.jsx";
 import Heatindex from "../components/Heatindex.jsx";
 import { translations } from "../Theme/translation.js";
+import RelayButton from "../components/RelayButton.jsx";
 
 const Dashboard = () => {
   const {
@@ -204,6 +205,11 @@ const Dashboard = () => {
 
         <div className="w-full bg-white dark:bg-zinc-800 p-4 sm:p-5 rounded-2xl shadow">
           <AutoModeCard autoMode={autoMode} setAutoMode={setAutoMode} />
+        </div>
+
+
+        <div className="w-full bg-white dark:bg-zinc-800 p-4 sm:p-5 rounded-2xl shadow">
+        <RelayButton/>
         </div>
 
       </div>

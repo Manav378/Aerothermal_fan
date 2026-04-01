@@ -75,6 +75,7 @@ export const getMyActiveDevice = async (req, res) => {
         ...parsed,
         pwmValue: device.pwmValue,
         autoMode: device.autoMode,
+        relayState: parsed.relayState ?? device.relayState,
         isOnline: true,
       },
       source: "redis",

@@ -76,6 +76,7 @@ export const sensorController = async (req, res) => {
         devicePass_Key: device.devicePass_Key,
         deviceName: device.deviceName,
         temperature: device.temperature,
+        relayState: device.relayState,
         rpm: device.rpm,
         pwm: device.pwm,
         pwmValue: device.pwmValue,
@@ -203,5 +204,52 @@ export const pwmStatusController = async (req, res) => {
   res.json({
     autoMode: device.autoMode,
     manualPWM: device.pwmValue,
+    relayState: device.relayState
   });
+};
+
+
+
+
+
+
+export const relayController = async (req, res) => {
+  const { devicekey } = req.params;
+  const { relayState } = req.body;
+
+  const device = await DeviceModels.findOne({
+    devicePass_Key: devicekey,
+    user: req.UserId,
+  });
+
+  if (!device) {
+    return res.status(404).json({ success: false });
+  }
+
+  device.relayState = relayState;
+  await device.save();
+
+  // Redis update
+  const redisKey = `device:${device.devicePass_Key}:latest`;
+
+  await client.setEx(
+    redisKey,
+    70,
+    JSON.stringify({
+      _id: device._id,
+      devicePass_Key: device.devicePass_Key,
+      deviceName: device.deviceName,
+      temperature: device.temperature,
+      rpm: device.rpm,
+      pwm: device.pwm,
+      pwmValue: device.pwmValue,
+      humidity: device.humidity,
+      heatindex: device.heatindex,
+      relayState: device.relayState,  // 👈 IMPORTANT
+      isOnline: true,
+      lastSeen: new Date(),
+    })
+  );
+
+  res.json({ success: true, relayState });
 };
