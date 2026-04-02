@@ -253,3 +253,28 @@ export const relayController = async (req, res) => {
 
   res.json({ success: true, relayState });
 };
+
+
+
+
+export const relayStatusController = async (req, res) => {
+  try {
+    const { devicekey } = req.params;
+
+    const device = await DeviceModels.findOne({
+      devicePass_Key: devicekey,
+    });
+
+    if (!device) {
+      return res.status(404).json({ success: false });
+    }
+
+    res.json({
+      relayState: device.relayState || false,
+    });
+
+  } catch (error) {
+    console.log("Relay Status Error:", error);
+    res.status(500).json({ error: "Server Error" });
+  }
+};
