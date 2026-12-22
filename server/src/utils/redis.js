@@ -18,6 +18,8 @@ redisClient.on("error", (err) => {
   console.log("❌ Redis error:", err.message);
 });
 
-await redisClient.connect();
+await redisClient.connect().catch((err) => {
+  console.error("Redis connection failed:", err.message);
+});
 
 export default redisClient;
